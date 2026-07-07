@@ -1,0 +1,138 @@
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal | ACU</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; text-align: center; padding: 20px 10px; margin: 0; direction: ltr; }
+        .main-header { margin-bottom: 20px; }
+        .main-header h1 { color: #1a252f; font-size: 26px; margin: 10px 0 5px 0; }
+        .main-header .semester-title { color: #e74c3c; font-size: 16px; margin: 0; font-weight: bold; }
+        .card { background: white; max-width: 500px; margin: auto; padding: 25px 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: left; }
+        .uni-title { color: #7f8c8d; font-size: 13px; margin-bottom: 20px; font-weight: bold; text-align: center; }
+        input { width: 90%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; text-align: center; font-size: 16px; outline: none; display: block; margin-left: auto; margin-right: auto; }
+        button { width: 95%; padding: 12px; background-color: #3498db; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold; display: block; margin-left: auto; margin-right: auto; }
+        .hidden { display: none; }
+        #loadingPage { text-align: center; padding: 40px 10px; color: #2c3e50; font-weight: bold; font-size: 16px; }
+        .result-table { width: 100%; margin-top: 20px; border-collapse: collapse; text-align: left; }
+        .result-table th, .result-table td { padding: 12px 10px; border-bottom: 1px solid #e0e0e0; font-size: 14px; color: #333; }
+        .result-table th { font-weight: bold; color: #555; border-bottom: 2px solid #e0e0e0; }
+        .student-info { text-align: left; padding: 12px; margin-bottom: 20px; background: #ecf0f1; border-radius: 5px; font-size: 15px; }
+        .student-info p { margin: 5px 0; }
+        .gpa-container { margin-top: 20px; background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; font-size: 16px; font-weight: bold; }
+        .gpa-row { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 5px; }
+        .error { color: red; margin-top: 15px; font-weight: bold; font-size: 14px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="main-header">
+        <h1>Al-Ahram Canadian University</h1>
+        <p class="semester-title">Spring Semester Results 2026</p>
+    </div>
+
+    <div class="card">
+        <!-- صفحة تسجيل الدخول -->
+        <div id="loginPage">
+            <div class="uni-title">Al-Ahram Canadian University (ACU)</div>
+            <input type="text" id="uniID" placeholder="University ID">
+            <input type="password" id="natID" placeholder="National ID">
+            <button onclick="checkResult()">Login</button>
+            <p id="errorMsg" class="error hidden">Invalid credentials! Please try again.</p>
+        </div>
+
+        <!-- صفحة جاري البحث والتحميل -->
+        <div id="loadingPage" class="hidden">
+            <div id="dynamicLoadingText">Connecting to ACU Student Database...</div>
+        </div>
+
+        <!-- صفحة النتيجة المخفية -->
+        <div id="resultPage" class="hidden">
+            <div class="uni-title" style="font-size:14px; color:#2c3e50; margin-bottom: 15px;">Faculty of Computer Science and Artificial Intelligence</div>
+            
+            <div class="student-info">
+                <p><strong>Name:</strong> Ahmed mohamed mansour</p>
+                <p><strong>ID:</strong> 42510527</p>
+                <p><strong>Level:</strong> Level 1</p>
+            </div>
+            
+            <table class="result-table">
+                <tr>
+                    <th>Code</th>
+                    <th>Course</th>
+                    <th>Hours</th>
+                    <th>Grade</th>
+                </tr>
+                <tr><td>CS101</td><td>Introduction to Computer Science</td><td>3.0</td><td>A</td></tr>
+                <tr><td>CS103</td><td>Discrete Structure</td><td>3.0</td><td>B</td></tr>
+                <tr><td>CS104</td><td>Object oriented programming</td><td>3.0</td><td>B-</td></tr>
+                <tr><td>MT103</td><td>Linear Algebra</td><td>3.0</td><td>C+</td></tr>
+                <tr><td>MT102</td><td>Calculus II</td><td>3.0</td><td>B-</td></tr>
+                <tr><td>EC101</td><td>Electronics</td><td>3.0</td><td>B</td></tr>
+                <tr><td>PH101</td><td>Physics</td><td>0.0</td><td>Pass</td></tr>
+                <tr><td>ST101</td><td>Probability and Statistics</td><td>0.0</td><td>C+</td></tr>
+                <tr><td>HS101</td><td>Presentation Skills</td><td>0.0</td><td>Pass</td></tr>
+                <tr><td>HS102</td><td>English Language 101</td><td>0.0</td><td>Pass</td></tr>
+            </table>
+            
+            <div class="gpa-container">
+                <div class="gpa-row"><span>Registered Hours: 18.0</span><span>Earned Hours: 18.0</span></div>
+                <div class="gpa-row"><span>Semester GPA: 2.86</span><span>Status: Good</span></div>
+            </div>
+            <br>
+            <button onclick="goBack()" style="background-color: #95a5a6;">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        const correctUniversityID = "42510527"; 
+        const correctNationalID = "30608081703771"; 
+
+        function checkResult() {
+            const userUniID = document.getElementById("uniID").value.replace(/\s+/g, '');
+            const userNatID = document.getElementById("natID").value.replace(/\s+/g, '');
+            const errorMsg = document.getElementById("errorMsg");
+
+            if (userUniID === correctUniversityID && userNatID === correctNationalID) {
+                document.getElementById("loginPage").classList.add("hidden");
+                document.getElementById("loadingPage").classList.remove("hidden");
+                errorMsg.classList.add("hidden");
+
+                const txt = document.getElementById("dynamicLoadingText");
+                setTimeout(function() { txt.innerText = "Verifying University ID and National ID..."; }, 7000);
+                setTimeout(function() { txt.innerText = "Fetching Spring Semester Grades..."; }, 15000);
+                setTimeout(function() { txt.innerText = "Generating Official Grade Sheet..."; }, 24000);
+
+                setTimeout(function() {
+                    document.getElementById("loadingPage").classList.add("hidden");
+                    document.getElementById("resultPage").classList.remove("hidden");
+                }, 30000);
+            } else {
+                errorMsg.classList.remove("hidden");
+            }
+        }
+
+        function goBack() {
+            document.getElementById("loginPage").classList.remove("hidden");
+            document.getElementById("resultPage").classList.add("hidden");
+            document.getElementById("uniID").value = "";
+            document.getElementById("natID").value = "";
+            document.getElementById("dynamicLoadingText").innerText = "Connecting to ACU Student Database...";
+        }
+    </script>
+</body>
+</html>
